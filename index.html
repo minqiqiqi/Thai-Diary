@@ -1,5 +1,5 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thai Diary v1.2</title><style> *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 18px 100px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px}h2{font-size:30px}small{opacity:.8}section,.tile{background:white;border-radius:20px;padding:20px;margin:12px 0}.hero{background:var(--ink);color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid .tile{margin:0}button,select,input,textarea{font:inherit;border:1px solid #8884;border-radius:12px;padding:12px;color:var(--ink);background:white}button{cursor:pointer}button.primary{background:var(--accent);color:var(--ink);border:0;font-weight:bold}nav{position:sticky;bottom:0;background:white;padding:12px;justify-content:center;box-shadow:0 -2px 20px #0001}nav button{border:0}progress{width:100%;accent-color:var(--ink)}.thai{font-size:42px}textarea{width:100%;min-height:100px}input{max-width:100%}.muted{opacity:.75}.good{color:#246b43}.bad{color:#a13343}button:focus-visible{outline:3px solid var(--ink)}</style><main><header><h1>✦ thai diary. <small style="font-size:12px;font-weight:normal">v1.2</small></h1><select id="theme" aria-label="主题"><option>鸨蓝清水</option><option>豆粉年糕</option><option>海盐冰茶</option><option>糯米雪糕</option></select></header><div id="app"></div></main><nav><button onclick="home()">首页</button><button onclick="courses()">课程</button><button onclick="review()">复习</button><button onclick="notes()">我的课堂</button><button onclick="settings()">进度 / 设置</button></nav><script>
-const themes=[['#113056','#91CFD5','#EDF7F8'],['#49464C','#C7CED6','#F6EDDD'],['#87515C','#F7D2D5','#FCEFF0'],['#326B88','#9EDAF1','#CDEEF8']];let s;try{s=JSON.parse(localStorage.thaiDiary)||{}}catch{s={}};s={theme:0,done:[],known:[],wrong:[],notes:[],xp:0,...s};const save=()=>localStorage.thaiDiary=JSON.stringify(s);const app=document.querySelector('#app');const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function theme(){let p=themes[s.theme]||themes[0];['ink','accent','bg'].forEach((k,i)=>document.body.style.setProperty('--'+k,p[i]));document.querySelector('#theme').selectedIndex=s.theme}document.querySelector('#theme').onchange=e=>{s.theme=e.target.selectedIndex;save();theme()};theme();
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thai Diary v2.3 云端测试版</title><style> *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 18px 100px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px}h2{font-size:30px}small{opacity:.8}section,.tile{background:white;border-radius:20px;padding:20px;margin:12px 0}.hero{background:var(--ink);color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.grid .tile{margin:0}button,select,input,textarea{font:inherit;border:1px solid #8884;border-radius:12px;padding:12px;color:var(--ink);background:white}button{cursor:pointer}button.primary{background:var(--accent);color:var(--ink);border:0;font-weight:bold}nav{position:sticky;bottom:0;background:white;padding:12px;justify-content:center;box-shadow:0 -2px 20px #0001}nav button{border:0}progress{width:100%;accent-color:var(--ink)}.thai{font-size:42px}textarea{width:100%;min-height:100px}input{max-width:100%}.muted{opacity:.75}.good{color:#246b43}.bad{color:#a13343}button:focus-visible{outline:3px solid var(--ink)}.pad-full{position:fixed;inset:0;z-index:999;background:var(--bg);padding:12px;overflow:auto}.pad-full .row{margin-bottom:8px}#cloudbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;margin:0 0 18px}.cloud-info{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.cloud-status{font-size:13px;overflow-wrap:anywhere}.cloud-status.good{color:#246b43}.cloud-status.warn{color:#865d1a}.cloud-status.error{color:#a13343}.cloud-actions{display:flex;flex-wrap:wrap;gap:8px}.cloud-actions button{font-size:14px;padding:9px 12px}.cloud-conflict{width:100%;border-top:1px solid #aaa4;padding-top:12px}.cloud-conflict p{font-size:14px;line-height:1.5} @media(max-width:500px){#cloudbar{align-items:stretch}.cloud-actions{width:100%}.cloud-actions button{flex:1}.cloud-conflict button{flex:1}} </style><main><header><h1>✦ thai diary. <small style="font-size:12px;font-weight:normal">v2.3 云端测试版</small></h1><select id="theme" aria-label="主题"><option>鸨蓝清水</option><option>豆粉年糕</option><option>海盐冰茶</option><option>糯米雪糕</option></select></header><section id="cloudbar" aria-label="账号和同步"></section><div id="app"></div></main><nav><button onclick="home()">首页</button><button onclick="courses()">课程</button><button onclick="practice()">练习</button><button onclick="notebooks()">练习簿</button><button onclick="settings()">进度 / 设置</button></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script><script>
+const themes=[['#113056','#91CFD5','#EDF7F8'],['#49464C','#C7CED6','#F6EDDD'],['#87515C','#F7D2D5','#FCEFF0'],['#326B88','#9EDAF1','#CDEEF8']];let s;try{s=JSON.parse(localStorage.thaiDiary)||{}}catch{s={}};s={theme:0,done:[],known:[],wrong:[],notes:[],xp:0,...s};const save=()=>persistState();const app=document.querySelector('#app');const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function theme(){let p=themes[s.theme]||themes[0];['ink','accent','bg'].forEach((k,i)=>document.body.style.setProperty('--'+k,p[i]));document.querySelector('#theme').selectedIndex=s.theme}document.querySelector('#theme').onchange=e=>{s.theme=e.target.selectedIndex;save();theme()};theme();
 const titles=['中辅音和单元音','单元音（二）和特殊元音','中辅音声调','高辅音与声调','低辅音（一）与声调','低辅音（二）','复合元音','单元音小结','清尾辅音','浊尾辅音','前引字','复合辅音','特殊读法与符号','语音小结','日常与课堂用语','泰语歌谣朗读'];
 const data=[{tip:'中辅音有九个。先认识字母名称，再练习长短元音。以下是原创入门练习。',cards:[['ก','ko kai','中辅音：鸡'],['จ','cho chan','中辅音：盘子'],['ด','do dek','中辅音：儿童'],['ต','to tao','中辅音：乌龟'],['บ','bo baimai','中辅音：树叶'],['ป','po pla','中辅音：鱼'],['อ','o ang','中辅音：盆'],['ฎ','do chada','中辅音：头冠'],['ฏ','to patak','中辅音：刺棒'],['กา','kaa','乌鸦'],['ตา','taa','眼睛'],['ปู','puu','螃蟹']]},{tip:'注意元音的长短和书写位置。',cards:[['กิน','kin','吃'],['ดี','dii','好'],['ดู','duu','看'],['โต','too','长大'],['ไป','pai','去'],['เอา','ao','要']]},{tip:'中辅音、长元音、无尾音的音节：无调号通常为中调，一声符为低调，二声符为降调，三声符为高调，四声符为升调。',cards:[['กา','kaa','中调'],['ก่า','kàa','低调'],['ก้า','kâa','降调'],['ก๊า','káa','高调'],['ก๋า','kǎa','升调']]}];data[14]={tip:'女性常用ค่ะ作陈述句礼貌语尾，คะ用于疑问句；男性常用ครับ。',cards:[['สวัสดีค่ะ','sawatdee kha','你好'],['ขอบคุณค่ะ','khop khun kha','谢谢'],['ขอโทษ','kho thot','对不起'],['ไม่เป็นไร','mai pen rai','没关系'],['เท่าไหร่','thao rai','多少钱'],['อร่อย','aroi','好吃'],['ไปไหน','pai nai','去哪里'],['เข้าใจ','khao chai','明白']]};
 let current=0, pos=0, show=false, mode='card', deck=[], answer=-1, score=0;const audioFiles={"ก": "audio/001.mp3", "จ": "audio/002.mp3", "ด": "audio/003.mp3", "ต": "audio/004.mp3", "บ": "audio/005.mp3", "ป": "audio/006.mp3", "อ": "audio/007.mp3", "ฎ": "audio/008.mp3", "ฏ": "audio/009.mp3", "กา": "audio/010.mp3", "ตา": "audio/011.mp3", "ปู": "audio/012.mp3", "กิน": "audio/013.mp3", "ดี": "audio/014.mp3", "ดู": "audio/015.mp3", "โต": "audio/016.mp3", "ไป": "audio/017.mp3", "เอา": "audio/018.mp3", "ก่า": "audio/019.mp3", "ก้า": "audio/020.mp3", "ก๊า": "audio/021.mp3", "ก๋า": "audio/022.mp3", "สวัสดีค่ะ": "audio/023.mp3", "ขอบคุณค่ะ": "audio/024.mp3", "ขอโทษ": "audio/025.mp3", "ไม่เป็นไร": "audio/026.mp3", "เท่าไหร่": "audio/027.mp3", "อร่อย": "audio/028.mp3", "ไปไหน": "audio/029.mp3", "เข้าใจ": "audio/030.mp3"};
@@ -17,6 +17,261 @@ function speak(t,rate=.85){
  player.play().catch(e=>{if(currentAudio===player&&!player.error&&e.name!=='AbortError'){alert('音频未能播放，请再试一次。')}});
 }
 function audio(t){return `<button data-say="${esc(t)}">🔊 发音</button> <button data-say="${esc(t)}" data-slow="1">慢速</button>`}document.addEventListener('click',e=>{if(e.target.dataset.say)speak(e.target.dataset.say,e.target.dataset.slow ? .55 : .85)});
-function home(){app.innerHTML=`<small>YOUR LITTLE THAI JOURNEY</small><h2>สวัสดีค่ะ<br>今天，学一点泰语。</h2><section class="hero"><small>CONTINUE LEARNING</small><h2>${titles.find((_,i)=>data[i]&&!s.done.includes(i))||'继续复习'}</h2><p>基础泰语 · 原创配套练习</p><button class="primary" onclick="lesson(${titles.findIndex((_,i)=>data[i]&&!s.done.includes(i))<0?0:titles.findIndex((_,i)=>data[i]&&!s.done.includes(i))})">继续学习 →</button></section><div class="grid"><div class="tile">已完成课程<h2>${s.done.length}/16</h2></div><div class="tile">学习经验<h2>${s.xp} XP</h2></div><div class="tile">已掌握卡片<h2>${s.known.length}</h2></div></div><section><h3>学习空间</h3><div class="row"><button onclick="courses()">泰文课程</button><button onclick="lesson(14)">日常口语</button><button onclick="review()">错题复习</button><button onclick="notes()">教材导入</button></div></section>`}function courses(){app.innerHTML='<h2>基础泰语 · 第一册</h2><p>按课程框架排列；未开放章节等待补充。</p>'+titles.map((t,i)=>`<section><small>LESSON ${i+1}</small><h3>${t}</h3><button ${data[i]?'':'disabled'} onclick="lesson(${i})">${data[i]?(s.done.includes(i)?'重新学习':'开始学习'):'待补充'}</button></section>`).join('')}
+function legacyHome(){app.innerHTML=`<h2>สวัสดีค่ะ<br>今天，学一点泰语。</h2><section class="hero"><h2>${titles.find((_,i)=>data[i]&&!s.done.includes(i))||'继续复习'}</h2><p>基础泰语 · 原创配套练习</p><button class="primary" onclick="lesson(${titles.findIndex((_,i)=>data[i]&&!s.done.includes(i))<0?0:titles.findIndex((_,i)=>data[i]&&!s.done.includes(i))})">继续学习 →</button></section><div class="grid"><div class="tile">已完成课程<h2>${s.done.length}/16</h2></div><div class="tile">学习经验<h2>${s.xp} XP</h2></div><div class="tile">已掌握卡片<h2>${s.known.length}</h2></div></div><section><h3>学习空间</h3><div class="row"><button onclick="courses()">泰文课程</button><button onclick="lesson(14)">日常口语</button><button onclick="review()">错题复习</button><button onclick="notes()">教材导入</button></div></section>`}function legacyCourses(){app.innerHTML='<h2>基础泰语 · 第一册</h2><p>按课程框架排列；未开放章节等待补充。</p>'+titles.map((t,i)=>`<section><small>LESSON ${i+1}</small><h3>${t}</h3><button ${data[i]?'':'disabled'} onclick="lesson(${i})">${data[i]?(s.done.includes(i)?'重新学习':'开始学习'):'待补充'}</button></section>`).join('')}
 function lesson(i){current=i;let d=data[i];if(!d)return;app.innerHTML=`<button onclick="courses()">← 课程</button><h2>${titles[i]}</h2><section>${d.tip}</section><div class="row"><button class="primary" onclick="start('card')">单词卡</button><button onclick="start('quiz')">选择题</button><button onclick="start('listen')">听力</button><button onclick="start('spell')">拼写</button></div>`+d.cards.map(c=>`<section><div class="thai">${c[0]}</div><p>${c[1]} · ${c[2]}</p>${audio(c[0])}</section>`).join('')}
-function start(m,custom){mode=m;deck=custom||data[current].cards;pos=0;show=false;answer=-1;score=0;render()}function render(){if(pos>=deck.length){if(mode!=='card'&&deck===data[current]?.cards&&!s.done.includes(current)&&score/deck.length>=.7)s.done.push(current);save();app.innerHTML=`<section><h2>练习完成！</h2><p>${mode==='card'?'已浏览全部卡片':score+' / '+deck.length}</p><button onclick="home()">返回首页</button></section>`;return}let c=deck[pos];let options=[c[2],...Array.from(new Set(deck.map(x=>x[2]).filter(x=>x!==c[2]))).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);app.innerHTML=`<button onclick="home()">退出</button><section><small>${pos+1} / ${deck.length}</small><progress value="${pos}" max="${deck.length}"></progress><h2 class="thai">${mode==='listen'?'听音选义':mode==='spell'?esc(c[2]):esc(c[0])}</h2>${mode==='spell'?'':audio(c[0])}<div id="question"></div></section>`;let q=document.querySelector('#question');if(mode==='card'){q.innerHTML=`<button onclick="this.nextElementSibling.hidden=false;this.hidden=true">显示答案</button><div hidden><p>${esc(c[1])} · ${esc(c[2])}</p><button onclick="mark(false)">还不会</button> <button class="primary" onclick="mark(true)">认识了</button></div>`}else if(mode==='spell'){q.innerHTML='<input id="typed" placeholder="输入泰文"><button onclick="check(document.querySelector(\'#typed\').value===deck[pos][0])">提交</button><p id="feedback"></p>'}else{options.forEach(o=>{let b=document.createElement('button');b.textContent=o;b.onclick=()=>check(o===c[2]);q.append(b)});q.insertAdjacentHTML('beforeend','<p id="feedback"></p>')}}function mark(ok){let c=deck[pos][0];if(ok){if(!s.known.includes(c))s.known.push(c);s.wrong=s.wrong.filter(x=>x!==c)}else if(!s.wrong.includes(c))s.wrong.push(c);save();pos++;render()}function check(ok){let q=document.querySelector('#question');q.querySelectorAll('button,input').forEach(x=>x.disabled=true);if(ok){score++;s.xp+=10}else if(!s.wrong.includes(deck[pos][0]))s.wrong.push(deck[pos][0]);save();document.querySelector('#feedback').textContent=(ok?'正确！':'正确答案：'+deck[pos][0]+' · '+deck[pos][2]);let b=document.createElement('button');b.textContent='下一题';b.onclick=()=>{pos++;render()};q.append(b)}function review(){let all=data.flatMap(d=>d.cards);let d=all.filter(c=>s.wrong.includes(c[0]));app.innerHTML=`<h2>复习</h2><section>错题 ${d.length} 张<br><button id="rev" ${d.length?'':'disabled'}>复习错题</button> <button id="all">全部词汇</button></section>`;document.querySelector('#rev').onclick=()=>start('card',d);document.querySelector('#all').onclick=()=>start('card',all)}function notes(){app.innerHTML='<h2>我的泰语课堂</h2><section><p>粘贴你有权使用的教材课文或课堂笔记。此版本保存文本，不自动解析 PDF。</p><input id="nt" placeholder="章节标题"><textarea id="nb" placeholder="课文 / 生词 / 笔记"></textarea><button class="primary" onclick="addNote()">保存</button></section>'+s.notes.map((n,i)=>`<section><h3>${esc(n.title)}</h3><p style="white-space:pre-wrap">${esc(n.body)}</p><button onclick="if(confirm('删除此笔记？')){s.notes.splice(${i},1);save();notes()}">删除</button></section>`).join('')}function addNote(){let title=document.querySelector('#nt').value.trim(),body=document.querySelector('#nb').value.trim();if(!title||!body)return alert('请输入标题与内容');s.notes.push({title,body});save();notes()}function settings(){app.innerHTML=`<h2>学习进度</h2><section><p>经验值 ${s.xp} XP · 完成 ${s.done.length} 课 · 掌握 ${s.known.length} 张卡片</p><button onclick="backup()">导出备份</button><p>恢复备份（覆盖当前记录）</p><input type="file" accept=".json" onchange="restore(this)"></section>`}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='thai-diary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!Array.isArray(x.notes)||!Array.isArray(x.done)||!Array.isArray(x.known)||!Array.isArray(x.wrong)||!Number.isInteger(x.theme)||!themes[x.theme]||typeof x.xp!=='number')throw 0;if(confirm('覆盖当前学习记录？')){s=x;save();theme();home()}}catch{alert('备份格式错误')}}home();</script></html>
+function start(m,custom){mode=m;deck=custom||data[current].cards;pos=0;show=false;answer=-1;score=0;render()}function render(){if(pos>=deck.length){if(mode!=='card'&&deck===data[current]?.cards&&!s.done.includes(current)&&score/deck.length>=.7)s.done.push(current);save();app.innerHTML=`<section><h2>练习完成！</h2><p>${mode==='card'?'已浏览全部卡片':score+' / '+deck.length}</p><button onclick="home()">返回首页</button></section>`;return}let c=deck[pos];let options=[c[2],...Array.from(new Set(deck.map(x=>x[2]).filter(x=>x!==c[2]))).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);app.innerHTML=`<button onclick="home()">退出</button><section><small>${pos+1} / ${deck.length}</small><progress value="${pos}" max="${deck.length}"></progress><h2 class="thai">${mode==='listen'?'听音选义':mode==='spell'?esc(c[2]):esc(c[0])}</h2>${mode==='spell'?'':audio(c[0])}<div id="question"></div></section>`;let q=document.querySelector('#question');if(mode==='card'){q.innerHTML=`<button onclick="this.nextElementSibling.hidden=false;this.hidden=true">显示答案</button><div hidden><p>${esc(c[1])} · ${esc(c[2])}</p><button onclick="mark(false)">还不会</button> <button class="primary" onclick="mark(true)">认识了</button></div>`}else if(mode==='spell'){q.innerHTML='<input id="typed" placeholder="输入泰文"><button onclick="check(document.querySelector(\'#typed\').value===deck[pos][0])">提交</button><p id="feedback"></p>'}else{options.forEach(o=>{let b=document.createElement('button');b.textContent=o;b.onclick=()=>check(o===c[2]);q.append(b)});q.insertAdjacentHTML('beforeend','<p id="feedback"></p>')}}function mark(ok){let c=deck[pos][0];if(ok){if(!s.known.includes(c))s.known.push(c);s.wrong=s.wrong.filter(x=>x!==c)}else if(!s.wrong.includes(c))s.wrong.push(c);save();pos++;render()}function check(ok){let q=document.querySelector('#question');q.querySelectorAll('button,input').forEach(x=>x.disabled=true);if(ok){score++;s.xp+=10}else if(!s.wrong.includes(deck[pos][0]))s.wrong.push(deck[pos][0]);save();document.querySelector('#feedback').textContent=(ok?'正确！':'正确答案：'+deck[pos][0]+' · '+deck[pos][2]);let b=document.createElement('button');b.textContent='下一题';b.onclick=()=>{pos++;render()};q.append(b)}function review(){let all=data.flatMap(d=>d.cards);let d=all.filter(c=>s.wrong.includes(c[0]));app.innerHTML=`<h2>复习</h2><section>错题 ${d.length} 张<br><button id="rev" ${d.length?'':'disabled'}>复习错题</button> <button id="all">全部词汇</button></section>`;document.querySelector('#rev').onclick=()=>start('card',d);document.querySelector('#all').onclick=()=>start('card',all)}function notes(){app.innerHTML='<h2>我的泰语课堂</h2><section><p>粘贴你有权使用的教材课文或课堂笔记。此版本保存文本，不自动解析 PDF。</p><input id="nt" placeholder="章节标题"><textarea id="nb" placeholder="课文 / 生词 / 笔记"></textarea><button class="primary" onclick="addNote()">保存</button></section>'+s.notes.map((n,i)=>`<section><h3>${esc(n.title)}</h3><p style="white-space:pre-wrap">${esc(n.body)}</p><button onclick="if(confirm('删除此笔记？')){s.notes.splice(${i},1);save();notes()}">删除</button></section>`).join('')}function addNote(){let title=document.querySelector('#nt').value.trim(),body=document.querySelector('#nb').value.trim();if(!title||!body)return alert('请输入标题与内容');s.notes.push({title,body});save();notes()}function settings(){app.innerHTML=`<h2 id="cloud-safe">学习进度</h2><section><p>经验值 ${s.xp} XP · 完成 ${s.done.length} 课 · 掌握 ${s.known.length} 张卡片</p><button onclick="backup()">导出备份</button><p>恢复备份（覆盖当前记录）</p><input type="file" accept=".json" onchange="restore(this)"></section>`}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='thai-diary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let x=JSON.parse(await el.files[0].text());if(!Array.isArray(x.notes)||!Array.isArray(x.done)||!Array.isArray(x.known)||!Array.isArray(x.wrong)||!Number.isInteger(x.theme)||!themes[x.theme]||typeof x.xp!=='number')throw 0;if(confirm('覆盖当前学习记录？')){s=normalState(x);save();theme();home()}}catch{alert('备份格式错误')}}
+const book2=[["การค้า", "", "贸易"], ["ต่างประเทศ", "", "外国"], ["ภาษาต่างประเทศ", "", "外语"], ["การค้าต่างประเทศ", "", "外贸"], ["วิชา", "", "科目、专业"], ["ทักทาย", "", "打招呼"], ["รู้จัก", "", "认识"], ["ยินดีที่ได้รู้จัก", "", "很高兴认识你"], ["พบกันใหม่", "", "再见"], ["ดิฉัน", "", "我（女性）"], ["อะไร", "", "什么"], ["ไหน", "", "哪里"], ["นะ", "", "语气词"], ["เช่นกัน", "", "同样"], ["มาจาก", "", "来自"], ["มณฑล", "", "省"]], dialog2=[["สวัสดีค่ะ", "", "你好"], ["คุณชื่ออะไรคะ", "", "你叫什么名字？"], ["ดิฉันชื่อมินค่ะ", "", "我叫 Min。"], ["ยินดีที่ได้รู้จักค่ะ", "", "很高兴认识你。"], ["คุณมาจากไหนคะ", "", "你来自哪里？"], ["ดิฉันมาจากประเทศมาเลเซียค่ะ", "", "我来自马来西亚。"], ["คุณเรียนวิชาอะไรคะ", "", "你学什么专业？"], ["ดิฉันเรียนภาษาไทยค่ะ", "", "我学习泰语。"]]; Object.assign(audioFiles,{"การค้า": "audio/031.mp3", "ต่างประเทศ": "audio/032.mp3", "ภาษาต่างประเทศ": "audio/033.mp3", "การค้าต่างประเทศ": "audio/034.mp3", "วิชา": "audio/035.mp3", "ทักทาย": "audio/036.mp3", "รู้จัก": "audio/037.mp3", "ยินดีที่ได้รู้จัก": "audio/038.mp3", "พบกันใหม่": "audio/039.mp3", "ดิฉัน": "audio/040.mp3", "อะไร": "audio/041.mp3", "ไหน": "audio/042.mp3", "นะ": "audio/043.mp3", "เช่นกัน": "audio/044.mp3", "มาจาก": "audio/045.mp3", "มณฑล": "audio/046.mp3", "คุณชื่ออะไรคะ": "audio/047.mp3", "ดิฉันชื่อมินค่ะ": "audio/048.mp3", "ยินดีที่ได้รู้จักค่ะ": "audio/049.mp3", "คุณมาจากไหนคะ": "audio/050.mp3", "ดิฉันมาจากประเทศมาเลเซียค่ะ": "audio/051.mp3", "คุณเรียนวิชาอะไรคะ": "audio/052.mp3", "ดิฉันเรียนภาษาไทยค่ะ": "audio/053.mp3"});
+const book2titles=['打招呼','家庭','年月日','时间','饮食','购物','问路','乘车','打电话','疾病','邮局','季节','泰国','大学','学泰语','体育运动','写私人信件','兔子与乌龟','父亲与儿子的故事','中国的节日','宋干节','漂水灯'];
+const oldCourses=legacyCourses; s.books=s.books||[{name:'基础泰语 1',pages:[[]]},{name:'基础泰语 2',pages:[[]]},{name:'生词抄写簿',pages:[[]]},{name:'自由练习簿',pages:[[]]}];
+function home(){app.innerHTML=`<h2 id="cloud-safe">สวัสดีค่ะ</h2><section class="hero"><h2>基础泰语 2 · 打招呼</h2><button class="primary" onclick="secondLesson()">继续学习</button></section><div class="grid"><button onclick="courses()">教材</button><button onclick="practice()">练习</button><button onclick="notebooks()">练习簿</button></div>`}
+function courses(){app.innerHTML='<h2>教材</h2><div class="row"><button onclick="firstBook()">基础泰语 1</button><button class="primary" onclick="courses()">基础泰语 2</button></div>'+book2titles.map((t,i)=>`<section><h3>${i+1}. ${t}</h3><button ${i?'disabled':''} onclick="secondLesson()">${i?'待补充':'开始学习'}</button></section>`).join('')}
+function firstBook(){oldCourses();app.insertAdjacentHTML('afterbegin','<button onclick="courses()">基础泰语 2</button>')}
+function secondLesson(){app.innerHTML=`<button onclick="courses()">返回</button><h2>第一课 · การทักทาย</h2><div class="row"><button onclick="chapter(1,0)">本课练习簿</button><button class="primary" onclick="dictation(book2)">听写</button><button onclick="start('card',book2)">单词卡</button><button onclick="start('quiz',book2)">选择题</button><button onclick="start('listen',book2)">听力</button></div><section><h3>对话（原创配套）</h3>${dialog2.map(c=>`<p><b>${esc(c[0])}</b> · ${esc(c[2])}</p>${audio(c[0])}`).join('')}</section><section><h3>生词</h3>${book2.map(c=>`<p><b>${esc(c[0])}</b> · ${esc(c[2])}</p>${audio(c[0])} <button onclick="if(!s.known.includes('${c[0]}'))s.known.push('${c[0]}');save();this.textContent='已收藏'">收藏</button>`).join('')}</section><section><h3>词语用法与语法</h3><p>ก็ 表示“也”；คุณ 是礼貌称呼；จาก 表示来源；เป็น 表示身份；ไหน、อะไร 用于提问；หรือ 可用于是非问句。</p><p>名词可分普通名词、专有名词、集合名词、抽象名词及量词。ความ 常用于构成抽象概念，การ 常用于表示活动。</p></section>`}
+function practice(){app.innerHTML='<h2>练习</h2><section><button onclick="dictation(book2)">单词听写</button> <button onclick="dictation(dialog2)">句子听写</button> <button onclick="review()">错题</button></section>'}
+function review(){let d=[...data.flatMap(x=>x.cards),...book2,...dialog2].filter(c=>s.wrong.includes(c[0]));app.innerHTML=`<h2>错题</h2><section>${d.length} 题 <button id="rev" ${d.length?'':'disabled'}>听写复习</button></section>`;document.querySelector('#rev').onclick=()=>dictation(d)}
+let dd=[],di=0,dm='type',revealed=false,marked=false,typed='',strokes=[];
+function dictation(d){dd=d;di=0;resetDict();drawDict()}
+function resetDict(){revealed=false;marked=false;typed='';strokes=[]}
+function drawDict(){if(di>=dd.length){app.innerHTML='<h2>练习完成</h2><button onclick="practice()">返回</button>';return}let c=dd[di];app.innerHTML=`<h2>听写 ${di+1}/${dd.length}</h2><section>${audio(c[0])}<p><button onclick="dm='type';drawDict()">键盘</button> <button onclick="dm='hand';drawDict()">手写</button></p><div id="entry"></div><div id="solution" ${revealed?'':'hidden'}><h2 class="thai">${esc(c[0])}</h2><p>${esc(c[2])}</p><button onclick="grade(false)">首次写错</button> <button onclick="grade(true)">首次写对</button><p id="graded">${marked?'已记录':''}</p></div><button onclick="revealed=!revealed;drawDict()">${revealed?'隐藏答案':'查看答案'}</button> <button onclick="di++;resetDict();drawDict()">下一题</button></section>`;let e=document.querySelector('#entry');if(dm==='type'){e.innerHTML='<textarea id="typed" placeholder="输入泰文"></textarea>';let t=document.querySelector('#typed');t.value=typed;t.oninput=()=>typed=t.value}else pad(e,strokes,()=>{});}
+function grade(ok){if(!marked){if(!ok&&!s.wrong.includes(dd[di][0]))s.wrong.push(dd[di][0]);marked=true;save()}document.querySelector('#graded').textContent='已记录，可以继续订正'}
+function pad(el,lines,onSave){el.innerHTML='<div class="row"><button data-act="undo">撤销</button><button data-act="redo">重做</button><button data-act="erase">橡皮擦</button><button data-act="clear">清空</button><input type="color" value="#113056"><input type="range" min="1" max="12" value="3"><select><option>横线</option><option>方格</option><option>空白</option></select></div><canvas style="width:100%;height:320px;touch-action:none;border:1px solid #ccd;border-radius:12px;background:white"></canvas>';let c=el.querySelector('canvas'),ctx=c.getContext('2d'),redo=[],cur=null,erase=false; c.width=4000;c.height=2400;ctx.scale(4,4);function draw(){ctx.clearRect(0,0,1000,600);for(let l of lines){ctx.globalCompositeOperation=l.erase?'destination-out':'source-over';ctx.strokeStyle=l.color;ctx.lineWidth=l.width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();l.points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));if(l.points.length===1)ctx.lineTo(l.points[0][0]+.1,l.points[0][1]);ctx.stroke()}ctx.globalCompositeOperation='source-over'}function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*1000/r.width,(e.clientY-r.top)*600/r.height]}c.onpointerdown=e=>{if(cur||c.dataset.pan==='1'||(c.dataset.pen==='1'&&e.pointerType!=='pen'))return;e.preventDefault();c.setPointerCapture(e.pointerId);cur={pointerId:e.pointerId,color:el.querySelector('[type=color]').value,width:+el.querySelector('[type=range]').value*2,erase,points:[point(e)]};lines.push(cur);redo=[];draw()};c.onpointermove=e=>{if(cur&&e.pointerId===cur.pointerId){cur.points.push(point(e));draw()}};c.onpointerup=c.onpointercancel=e=>{if(cur&&e.pointerId===cur.pointerId){cur=null;onSave()}};el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{switch(b.dataset.act){case 'undo':if(lines.length)redo.push(lines.pop());break;case 'redo':if(redo.length)lines.push(redo.pop());break;case 'erase':erase=!erase;b.textContent=erase?'画笔':'橡皮擦';break;case 'clear':lines.splice(0);redo=[];break}draw();onSave()});let paper=el.querySelector('select');paper.onchange=()=>{c.style.backgroundImage=paper.value==='空白'?'none':paper.value==='方格'?'linear-gradient(#dde7eb 1px,transparent 1px),linear-gradient(90deg,#dde7eb 1px,transparent 1px)':'linear-gradient(#dde7eb 1px,transparent 1px)';c.style.backgroundSize='32px 32px'};paper.onchange();draw();enhancePad(el,c)}
+function enhancePad(el,c){
+let bar=document.createElement('div');bar.className='row';bar.innerHTML='<button data-z="minus">−</button><input aria-label="缩放" type="range" min="50" max="400" step="25" value="100"><output>100%</output><button data-z="plus">＋</button><button data-z="reset">恢复</button><button data-z="pan">移动画布</button><button data-z="pen">仅触控笔：关</button><button data-z="full">全屏</button>';c.before(bar);
+let slider=bar.querySelector('input'),output=bar.querySelector('output'),zoom=100,base=0,full=false,viewport=document.createElement('div');viewport.style.cssText='overflow:auto;max-width:100%;height:340px;touch-action:none;overscroll-behavior:contain;border:1px solid #ccd;border-radius:12px';let surface=document.createElement('div');surface.style.cssText='position:relative;flex:none';let pointers=new Map(),gesture=null;
+function apply(v){zoom=Math.max(50,Math.min(400,v));slider.value=zoom;output.value=zoom+'%';let w=base*zoom/100;surface.style.width=w+'px';surface.style.height=w*.6+'px';c.style.width='100%';c.style.height='100%';let guide=surface.querySelector('[data-guide]');if(guide){guide.style.fontSize=(32*zoom/100)+'px';guide.style.padding=(12*zoom/100)+'px';}}
+function fit(){base=viewport.clientWidth||el.clientWidth||600;apply(zoom)}
+slider.oninput=()=>apply(+slider.value);bar.onclick=e=>{let a=e.target.dataset.z;if(a==='minus')apply(zoom-25);if(a==='plus')apply(zoom+25);if(a==='reset'){apply(100);viewport.scrollTo(0,0)}if(a==='pan'){c.dataset.pan=c.dataset.pan==='1'?'0':'1';e.target.textContent=c.dataset.pan==='1'?'返回书写':'移动画布'}if(a==='pen'){c.dataset.pen=c.dataset.pen==='1'?'0':'1';e.target.textContent='仅触控笔：'+(c.dataset.pen==='1'?'开':'关')}if(a==='full'){full=!full;el.classList.toggle('pad-full',full);e.target.textContent=full?'退出全屏':'全屏';viewport.style.height=full?'calc(100dvh - 190px)':'340px';fit()}};
+function pair(){let a=[...pointers.values()];return a.length>1?{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}:{...a[0],d:0}}
+viewport.addEventListener('pointerdown',e=>{if(!(c.dataset.pan==='1'||(c.dataset.pen==='1'&&e.pointerType==='touch')))return;e.preventDefault();e.stopPropagation();viewport.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});gesture={...pair(),zoom,left:viewport.scrollLeft,top:viewport.scrollTop}},true);
+viewport.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;e.preventDefault();e.stopPropagation();pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});let q=pair();if(gesture.d&&q.d)apply(gesture.zoom*q.d/gesture.d);viewport.scrollLeft=gesture.left+gesture.x-q.x;viewport.scrollTop=gesture.top+gesture.y-q.y},true);
+for(let event of ['pointerup','pointercancel'])viewport.addEventListener(event,e=>{if(!pointers.delete(e.pointerId))return;e.stopPropagation();gesture=pointers.size?{...pair(),zoom,left:viewport.scrollLeft,top:viewport.scrollTop}:null},true);
+queueMicrotask(()=>{if(!c.isConnected)return;let old=c.parentElement;if(old!==el&&old!==surface){old.before(viewport);for(let child of [...old.children]){if(child!==c)child.dataset.guide='1';surface.append(child)}old.remove()}else{c.before(viewport);surface.append(c)}viewport.append(surface);fit();new ResizeObserver(()=>{if(viewport.isConnected&&viewport.clientWidth!==base)fit()}).observe(viewport)});
+}
+
+function openBook(i){let b=s.books[i];if(i>2)return legacyBookPage(i,0);if(i===2)return collection(i);let ts=i===0?titles:book2titles;app.innerHTML=`<button onclick="notebooks()">返回</button><h2>${esc(b.name)}</h2><button onclick="legacyBookPage(${i},0)">原有笔记</button>`+ts.map((x,j)=>`<section><button style="width:100%;text-align:left" onclick="chapter(${i},${j})">${j+1}. ${esc(x)}</button></section>`).join('');}
+function chapter(i,j){let title=(i===0?titles:book2titles)[j];app.innerHTML=`<button onclick="openBook(${i})">返回</button><h2>${j+1}. ${esc(title)}</h2><div class="grid">${['生词抄写','对话抄写','语法笔记','自由书写'].map((x,k)=>`<button onclick="chapterPage(${i},${j},${k},0)">${x}</button>`).join('')}</div>`;}
+function collection(i){app.innerHTML=`<button onclick="notebooks()">返回</button><h2>生词抄写簿</h2><button onclick="legacyBookPage(${i},0)">原有笔记</button><div class="row"><input id="newword" placeholder="泰文"><input id="newmeaning" placeholder="中文释义"><button onclick="addWord()">添加</button></div><button onclick="chapterPage(2,0,0,0)">开始抄写</button>`;}
+function addWord(){let w=document.querySelector('#newword').value.trim(),m=document.querySelector('#newmeaning').value.trim();if(!w)return;s.extraWords=s.extraWords||[];s.extraWords.push([w,'',m]);save();collection(2)}
+function chapterCards(i,j,k){if(i===2){let all=[...data.flatMap(d=>d.cards),...book2,...dialog2].filter(c=>s.known.includes(c[0]));return [...new Map([...all,...(s.extraWords||[])].map(c=>[c[0],c])).values()]}if(k===0)return i===0?(data[j]?.cards||[]):j===0?book2:[];if(k===1&&i===1&&j===0)return dialog2;return []}
+function chapterPage(i,j,k,n){let b=s.books[i];b.chapters=b.chapters||{};let key=j+'-'+k;let pages=b.chapters[key]||(b.chapters[key]=[[]]);let cards=chapterCards(i,j,k), label=['生词抄写','对话抄写','语法笔记','自由书写'][k];let back=i===2?`collection(2)`:`chapter(${i},${j})`;app.innerHTML=`<button onclick="${back}">返回</button><h2>${label}</h2><section>${cards.length?`<select id="modelword">${cards.map((c,x)=>`<option value="${x}">${esc(c[0])} · ${esc(c[2])}</option>`).join('')}</select><label> 描红 <input id="opacity" type="range" min="0" max="50" value="18"></label><p id="modelmeaning"></p>`:k<2?'<p>暂无范字，可自由书写。</p>':''}${k===2&&i===1&&j===0?'<p>ก็：也；จาก：来源；เป็น：身份；ไหน、อะไร：疑问词。</p>':''}<div id="paper"></div><p>第 ${n+1} / ${pages.length} 页</p><button ${n?'':'disabled'} id="prevpage">上一页</button> <button ${n+1<pages.length?'':'disabled'} id="nextpage">下一页</button> <button id="addpage">新增页</button></section>`;pad(document.querySelector('#paper'),pages[n],save);if(cards.length){let c=document.querySelector('#paper canvas'),wrap=document.createElement('div');wrap.style.cssText='position:relative';c.before(wrap);wrap.append(c);c.style.position='relative';c.style.backgroundColor='transparent';let guide=document.createElement('div');guide.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;background:white;border-radius:12px;padding:12px;font-size:clamp(22px,4vw,36px);line-height:1.8';wrap.prepend(guide);let sel=document.querySelector('#modelword'),op=document.querySelector('#opacity');let update=()=>{let v=cards[+sel.value];guide.innerHTML=Array.from({length:5},()=>`<div style="opacity:${+op.value/100};color:var(--ink)">${esc(v[0])}</div>`).join('');document.querySelector('#modelmeaning').textContent=v[2]};sel.onchange=op.oninput=update;update()}document.querySelector('#prevpage').onclick=()=>chapterPage(i,j,k,n-1);document.querySelector('#nextpage').onclick=()=>chapterPage(i,j,k,n+1);document.querySelector('#addpage').onclick=()=>{pages.push([]);save();chapterPage(i,j,k,pages.length-1)};save()}
+
+function notebooks(){app.innerHTML='<h2>我的练习簿</h2><button onclick="newBook()">＋ 新建</button><div class="grid">'+s.books.map((b,i)=>`<button style="min-height:130px;background:var(--accent)" onclick="openBook(${i})">${esc(b.name)}</button>`).join('')+'</div>'}
+function newBook(){let n=prompt('练习簿名');if(n){s.books.push({name:n,pages:[[]]});save();notebooks()}}
+function legacyBookPage(i,j){let b=s.books[i];app.innerHTML=`<button onclick="openBook(${i})">返回</button><h2>${esc(b.name)}</h2><section><div id="paper"></div><p>第 ${j+1} / ${b.pages.length} 页</p><button ${j?'':'disabled'} onclick="legacyBookPage(${i},${j-1})">上一页</button> <button ${j+1<b.pages.length?'':'disabled'} onclick="legacyBookPage(${i},${j+1})">下一页</button> <button onclick="s.books[${i}].pages.push([]);save();legacyBookPage(${i},s.books[${i}].pages.length-1)">新增页</button></section>`;pad(document.querySelector('#paper'),b.pages[j],save)}
+/* Thai Diary v2.3 — account-scoped local cache + optimistic cloud sync. */
+const CLOUD_URL='https://fuuajhtapewpccseiyzm.supabase.co';
+const CLOUD_KEY='sb_publishable_x56rxdBrQBUVjW-cGybqXg_QiGVST8z';
+const CLOUD_SITE='https://minqiqiqi.github.io/Thai-Diary/';
+const OWNER_EMAIL_HASH='902d27c8e71c8abba42a17167af83061dbc07f67464994e69030dbb8fbb5fce6'; // UX check only; actual authorization is enforced by database RLS.
+const CLOUD_ROW='thai_diary_state_v1';
+const LEGACY_KEY='thaiDiary';
+const clone=x=>JSON.parse(JSON.stringify(x));
+function initialState(){return {theme:0,done:[],known:[],wrong:[],notes:[],xp:0,extraWords:[],books:[
+ {name:'基础泰语 1',pages:[[]]},{name:'基础泰语 2',pages:[[]]},{name:'生词抄写簿',pages:[[]]},{name:'自由练习簿',pages:[[]]}]}}
+function normalState(v){let d=initialState();if(!v||typeof v!=='object'||Array.isArray(v))return d;
+ for(const k of ['done','known','wrong','notes','extraWords'])if(Array.isArray(v[k]))d[k]=clone(v[k]);
+ if(Number.isInteger(v.theme)&&v.theme>=0&&v.theme<4)d.theme=v.theme;
+ if(Number.isFinite(v.xp)&&v.xp>=0)d.xp=v.xp;
+ if(Array.isArray(v.books)&&v.books.length>=4&&v.books.every(b=>b&&typeof b.name==='string'&&Array.isArray(b.pages)&&b.pages.length&&b.pages.every(Array.isArray)))d.books=clone(v.books);
+ return d;
+}
+function stable(v){if(Array.isArray(v))return '['+v.map(stable).join(',')+']';if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';return JSON.stringify(v)}
+function same(a,b){return stable(a)===stable(b)}
+function unique(items){let seen=new Set();return items.filter(v=>{let key=stable(v);if(seen.has(key))return false;seen.add(key);return true})}
+function mergePages(a=[],b=[]){let combined=unique([...a,...b].filter(p=>Array.isArray(p)&&p.length));return combined.length?combined:[[]]}
+function mergeState(local,remote){
+ let l=normalState(local),r=normalState(remote),out=clone(r);
+ for(const k of ['done','known','wrong','notes','extraWords'])out[k]=unique([...r[k],...l[k]]);
+ out.xp=Math.max(l.xp,r.xp);out.theme=l.theme;
+ // The four built-in books retain their order. Divergent handwritten pages are appended separately.
+ l.books.forEach((b,i)=>{
+   let j=i<4?i:out.books.findIndex((x,k)=>k>=4&&x.name===b.name);
+   if(j<0){out.books.push(clone(b));return}
+   let x=out.books[j];x.pages=mergePages(x.pages,b.pages);
+   let chapters={...x.chapters};
+   for(let [k,pages] of Object.entries(b.chapters||{}))chapters[k]=mergePages(chapters[k],pages);
+   if(Object.keys(chapters).length)x.chapters=chapters;
+ });return out
+}
+function readJSON(key,fallback=null){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+let cloudClient=null,account=null,cache=null,cloudTimer=null,cloudBusy=null,cloudEpoch=0,conflict=null;
+let cloudStatus='未登录 · 本地模式', cloudKind='neutral', localError=false;
+s=normalState(s);
+function accountKey(id){return 'thaiDiary:v23:account:'+id}
+function toLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){localError=true;setCloud('本地储存空间不足，请立即导出备份','error');return false}}
+function setCloud(message,kind='neutral'){cloudStatus=message;cloudKind=kind;renderCloud()}
+function renderCloud(){
+ const box=document.querySelector('#cloudbar');if(!box)return;
+ const ready=!!account;
+ box.innerHTML='<div class="cloud-info"><strong>'+ (ready?'Google 已登录':'云端同步')+'</strong><span class="cloud-status '+cloudKind+'" role="status">'+esc(cloudStatus)+'</span></div><div class="cloud-actions">'+(ready?'<button onclick="manualSync()">立即同步</button><button onclick="logOut()">退出登录</button>':'<button class="primary" onclick="logIn()">使用 Google 登录</button>')+'</div>';
+ if(conflict&&ready){box.insertAdjacentHTML('beforeend','<div class="cloud-conflict"><strong>发现不同设备上的修改</strong><p>两份记录都已保留。合并会保留两边的生词、错题、笔记；不同笔迹页面将分别保留，经验值取较高值。</p><div class="row"><button class="primary" onclick="resolveConflict(\'merge\')">合并两份</button><button onclick="resolveConflict(\'remote\')">采用云端</button><button onclick="resolveConflict(\'local\')">采用本机</button><button onclick="exportConflict()">下载两份备份</button></div></div>')}
+}
+function persistState(){
+ if(!account){toLocal(LEGACY_KEY,s);return}
+ const snapshot=normalState(s);
+ if(!same(snapshot,cache.state)){cache.state=clone(snapshot);cache.dirty=true}
+ // Keep all changes locally, including when offline or during a sync conflict.
+ if(!toLocal(accountKey(account.id),cache))return;
+ if(cache.dirty&&!conflict){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(false),950);if(!cloudBusy)setCloud('等待同步…','neutral')}
+}
+function rehydrate(next){s=normalState(next);theme();home()}
+function safeScreen(){return !!document.querySelector('#cloud-safe')}
+function meaningful(v){const n=normalState(v);return !same(n,initialState())}
+function startAccount(user){
+ if(account?.id===user.id)return;
+ clearTimeout(cloudTimer);cloudEpoch++;conflict=null;
+ account={id:user.id,email:user.email};
+ const prior=readJSON(accountKey(user.id));
+ if(prior&&prior.state&&typeof prior.dirty==='boolean'){
+   cache={state:normalState(prior.state),version:prior.version??null,dirty:prior.dirty,initialized:!!prior.initialized};
+ }else{
+   // Import the existing guest / v1.x state once. Keep its original copy unchanged.
+   const legacy=normalState(readJSON(LEGACY_KEY,{}));
+   cache={state:legacy,version:null,dirty:meaningful(legacy),initialized:false};
+ }
+ toLocal(accountKey(user.id),cache);rehydrate(cache.state);setCloud('正在读取云端…');syncCloud(true);
+}
+function leaveAccount(){
+ clearTimeout(cloudTimer);cloudEpoch++;conflict=null;account=null;cache=null;
+ rehydrate(readJSON(LEGACY_KEY,{}));setCloud('未登录 · 本地模式');
+}
+function errorMessage(e){return e?.message||String(e||'未知错误')}
+async function logIn(){
+ if(!cloudClient){setCloud('同步组件未加载。请联网刷新正式网址','error');return}
+ if(location.protocol!=='https:'||location.origin!==new URL(CLOUD_SITE).origin||!location.pathname.startsWith('/Thai-Diary/')){
+   alert('Google 登录需要从正式 GitHub Pages 网址打开。请先部署 v2.3。');return
+ }
+ setCloud('正在跳转 Google…');
+ try{const {error}=await cloudClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:CLOUD_SITE,queryParams:{prompt:'select_account'}}});if(error)throw error}
+ catch(e){setCloud('登录失败：'+errorMessage(e),'error')}
+}
+async function logOut(){
+ if(!account||!cloudClient)return;
+ if(!conflict&&cache.dirty)await syncCloud(false);
+ if(cache?.dirty&&!confirm('仍有本机修改未同步。它们会保存在此浏览器的账号缓存，确定退出吗？'))return;
+ try{const {error}=await cloudClient.auth.signOut({scope:'local'});if(error)throw error;leaveAccount()}catch(e){setCloud('退出失败：'+errorMessage(e),'error')}
+}
+function recordQuery(id){return cloudClient.from('learning_data').select('data_value,updated_at').eq('user_id',id).eq('data_key',CLOUD_ROW).maybeSingle()}
+function saveCache(){return !!account&&toLocal(accountKey(account.id),cache)}
+function pendingStatus(){setCloud('云端有更新 · 点击立即同步','neutral')}
+function reportConflict(remote){
+ conflict=remote;setCloud('同步暂停 · 请合并或选择记录','warn');
+}
+function adoptRemote(remote){
+ cache.state=normalState(remote.data_value);cache.version=remote.updated_at;cache.dirty=false;cache.initialized=true;conflict=null;
+ saveCache();rehydrate(cache.state);setCloud('已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'good')
+}
+async function syncCloud(force=false){
+ if(!account||!cloudClient||conflict)return;
+ if(cloudBusy){await cloudBusy;return}
+ const mine=account.id,epoch=cloudEpoch;
+ const valid=()=>!!account&&account.id===mine&&epoch===cloudEpoch;
+ const job=async()=>{
+   if(!navigator.onLine){setCloud('离线 · 修改保存在本机','warn');return}
+   setCloud('正在同步…');
+   try{
+     const res=await recordQuery(mine);
+     if(!valid())return;
+     if(res.error)throw res.error;
+     let remote=res.data;
+     if(!cache.initialized){
+       if(remote){
+         if(meaningful(cache.state)&&!same(normalState(remote.data_value),cache.state)){
+           // Never discard pre-upgrade data. Ask before importing if the cloud already exists.
+           reportConflict(remote);return;
+         }
+         adoptRemote(remote);return;
+       }
+       cache.initialized=true;cache.version=null;cache.dirty=true;saveCache();
+     }
+     // A missing row after a successful sync must never silently reset data.
+     if(!remote&&cache.version){setCloud('云端记录不存在，已保留本机，请检查数据库','error');return}
+     if(remote&&remote.updated_at!==cache.version){
+       if(same(normalState(remote.data_value),cache.state)){
+         cache.version=remote.updated_at;cache.dirty=false;saveCache();
+       }else if(cache.dirty){reportConflict(remote);return}
+       else if(force||safeScreen()){adoptRemote(remote);return}
+       else{pendingStatus();return}
+     }
+     if(!remote||cache.dirty){
+       let snapshot=clone(cache.state),version=remote?.updated_at??null;
+       let stamp=new Date(Math.max(Date.now(),version?Date.parse(version)+1:0)).toISOString();
+       let result;
+       if(!remote){
+         result=await cloudClient.from('learning_data').insert({user_id:mine,data_key:CLOUD_ROW,data_value:snapshot,updated_at:stamp}).select('updated_at').single();
+       }else{
+         result=await cloudClient.from('learning_data').update({data_value:snapshot,updated_at:stamp}).eq('user_id',mine).eq('data_key',CLOUD_ROW).eq('updated_at',version).select('updated_at').maybeSingle();
+       }
+       if(!valid())return;
+       if(result.error&&result.error.code!=='23505')throw result.error;
+       if(!result.data){
+         // Another device won the race. Obtain the latest copy without writing over it.
+         let fresh=await recordQuery(mine);
+         if(!valid())return;if(fresh.error)throw fresh.error;
+         if(fresh.data){reportConflict(fresh.data);return}
+         throw new Error('云端没有接受写入，请确认 RLS 权限');
+       }
+       cache.version=result.data.updated_at;cache.dirty=!same(snapshot,cache.state);cache.initialized=true;saveCache();
+     }
+     if(cache.dirty){setCloud('等待同步…');clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>syncCloud(false),1000)}
+     else setCloud('已同步 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),'good');
+   }catch(e){if(valid())setCloud('同步失败 · 本机记录保留：'+errorMessage(e),'error')}
+ };
+ cloudBusy=job();try{await cloudBusy}finally{cloudBusy=null}
+}
+async function manualSync(){
+ if(!account)return;
+ if(conflict){setCloud('请先选择如何处理两份记录','warn');return}
+ // Applying a remote snapshot while a drawing/answer editor is mounted would leave stale references.
+ if(!safeScreen()&&!confirm('同步可能返回首页。请先完成当前书写或听写。继续吗？'))return;
+ await syncCloud(true);
+}
+function downloadJSON(value,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function exportConflict(){if(conflict)downloadJSON({local:normalState(s),cloud:normalState(conflict.data_value),cloudUpdatedAt:conflict.updated_at},'thai-diary-conflict-backup.json')}
+async function resolveConflict(choice){
+ if(!conflict||!account||cloudBusy)return;
+ if(!confirm(choice==='merge'?'合并两份记录并返回首页？':'采用一份记录会替换另一份。建议先下载两份备份。确定继续？'))return;
+ const r=conflict,local=normalState(s);
+ // Keep both copies locally where storage permits. The user can also export both.
+ if(!toLocal(accountKey(account.id)+':conflict-backup',{local,cloud:normalState(r.data_value)})){alert('请先点击下载两份备份，腾出浏览器储存空间再继续。');return}
+ if(choice==='remote'){adoptRemote(r);return}
+ cache.state=choice==='merge'?mergeState(local,r.data_value):local;
+ cache.version=r.updated_at;cache.initialized=true;cache.dirty=true;conflict=null;saveCache();rehydrate(cache.state);
+ await syncCloud(false);
+}
+let authGeneration=0;
+async function authEvent(session){
+ const generation=++authGeneration;
+ if(!session){if(account)leaveAccount();else renderCloud();return}
+ const user=session.user;
+ let authorized=false;
+ try{
+   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode((user.email||'').toLowerCase()));
+   authorized=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')===OWNER_EMAIL_HASH;
+ }catch(e){/* A failing client-side check is not permission to proceed. */}
+ if(generation!==authGeneration)return;
+ if(!authorized){
+   if(account)leaveAccount();
+   setCloud('此 Google 账号未获授权','error');
+   try{await cloudClient.auth.signOut({scope:'local'})}catch{}
+   return
+ }
+ startAccount(user);
+}
+function initCloud(){
+ renderCloud();
+ if(!window.supabase?.createClient){setCloud('云端组件未加载 · 可离线学习','warn');return}
+ try{
+ cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+ cloudClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>authEvent(session),0)});
+ // Surface OAuth feedback rather than displaying a false login success.
+ const params=new URLSearchParams(location.search);if(params.has('error'))setCloud('Google 登录未完成：'+(params.get('error_description')||params.get('error')),'error');
+ setInterval(()=>{if(account&&!document.hidden&&!conflict)syncCloud(false)},20000);
+ window.addEventListener('online',()=>{if(account)syncCloud(false)});
+ document.addEventListener('visibilitychange',()=>{if(account&&!document.hidden)syncCloud(false)});
+ }catch(e){setCloud('同步组件初始化失败：'+errorMessage(e),'error')}
+}
+
+home();initCloud();</script></html>
