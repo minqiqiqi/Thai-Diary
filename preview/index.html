@@ -24,34 +24,31 @@ const book2=[["การค้า", "", "贸易"], ["ต่างประเท
 const book2titles=['打招呼','家庭','年月日','时间','饮食','购物','问路','乘车','打电话','疾病','邮局','季节','泰国','大学','学泰语','体育运动','写私人信件','兔子与乌龟','父亲与儿子的故事','中国的节日','宋干节','漂水灯'];
 const oldCourses=legacyCourses; s.books=s.books||[{name:'基础泰语 1',pages:[[]]},{name:'基础泰语 2',pages:[[]]},{name:'生词抄写簿',pages:[[]]},{name:'自由练习簿',pages:[[]]}];
 function home(){app.innerHTML=`<h2 id="cloud-safe">สวัสดีค่ะ</h2><section class="hero"><h2>基础泰语 2 · 打招呼</h2><button class="primary" onclick="secondLesson()">继续学习</button></section><div class="grid"><button onclick="courses()">教材</button><button onclick="practice()">练习</button><button onclick="notebooks()">练习簿</button></div>`}
+function courseModule(book,idx,module){
+ const one=book===1, d=one?data[idx]:null, vocab=one?(d?.cards||[]):(idx===0?book2:[]), dialogue=one?[]:(idx===0?dialog2:[]);
+ const title=(one?titles:book2titles)[idx]||'课程';
+ const names=['课文与对话','生词','语法','听写','单词卡','课后练习'];
+ let content='';
+ if(module===0) content=dialogue.length?dialogue.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])).join(''):'本课课文与对话内容尚待补充。';
+ if(module===1) content=vocab.length?vocab.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[1]||'')+' · '+esc(x[2])+'</p>'+audio(x[0])).join(''):'本课生词内容尚待补充。';
+ if(module===2) content=!one&&idx===0?'<p>ก็ 表示“也”；คุณ 是礼貌称呼；จาก 表示来源；เป็น 表示身份；ไหน、อะไร 用于提问；หรือ 可用于是非问句。</p><p>ความ 常用于构成抽象概念，การ 常用于表示活动。</p>':(one&&d?'<p>'+esc(d.tip)+'</p>':'本课语法内容尚待补充。');
+ if(module===3){if(vocab.length) {dictation(module===3&&dialogue.length?[...vocab,...dialogue]:vocab);return;} content='本课听写材料尚待补充。';}
+ if(module===4){if(vocab.length){start('card',vocab);return;}content='本课单词卡内容尚待补充。';}
+ if(module===5){if(vocab.length){start('quiz',vocab);return;}content='本课练习内容尚待补充。';}
+ app.innerHTML='<button onclick="coursePage('+book+','+idx+')">← 返回本课</button><div class="book-tabs"><button class="'+(one?'active':'')+'" onclick="coursePage(1,0)">基础泰语 1</button><button class="'+(!one?'active':'')+'" onclick="coursePage(2,0)">基础泰语 2</button></div><section><small>第 '+(idx+1)+' 课</small><h2>'+esc(title)+' · '+names[module]+'</h2>'+content+'</section>';
+}
 function coursePage(book,idx){
  const isOne=book===1, list=isOne?titles:book2titles, name=isOne?'基础泰语 1':'基础泰语 2';
  const title=list[idx]||'课程';
  const intro=isOne?(data[idx]?.tip||'本课内容正在整理中。'):(idx===0?'学习日常打招呼的表达，认识新朋友并介绍自己。':'本课内容正在整理中。');
- let body='';
- if(isOne){
-   const d=data[idx];
-   if(d){
-     body='<div class="course-grid">'+
-       '<button class="course-tile" onclick="start(\'card\',data['+idx+'].cards)">▤<strong>单词卡</strong></button>'+
-       '<button class="course-tile" onclick="start(\'spell\',data['+idx+'].cards)">✎<strong>拼写</strong></button>'+
-       '<button class="course-tile" onclick="start(\'quiz\',data['+idx+'].cards)">☷<strong>选择题</strong></button>'+
-       '<button class="course-tile" onclick="start(\'listen\',data['+idx+'].cards)">♬<strong>听力</strong></button></div>'+
-       '<section><h3>生词与练习</h3>'+d.cards.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[1])+' · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section>';
-   } else body='<section>本课教材内容尚待补充。</section>';
- } else if(idx===0){
-   body='<div class="course-grid">'+
-    '<button class="course-tile" onclick="dictation(dialog2)">✎<strong>听写</strong></button>'+
-    '<button class="course-tile" onclick="start(\'card\',book2)">▤<strong>单词卡</strong></button>'+
-    '<button class="course-tile" onclick="start(\'quiz\',book2)">☷<strong>课后练习</strong></button>'+
-    '<button class="course-tile" onclick="start(\'listen\',dialog2)">♬<strong>听力</strong></button></div>'+
-    '<section><h3>课文与对话</h3>'+dialog2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section>'+
-    '<section><h3>生词</h3>'+book2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])+' <button onclick="if(!s.known.includes(\''+x[0]+'\'))s.known.push(\''+x[0]+'\');save();this.textContent=\'已收藏\'">收藏</button>').join('')+'</section>'+
-    '<section><h3>语法</h3><p>ก็ 表示“也”；คุณ 是礼貌称呼；จาก 表示来源；เป็น 表示身份；ไหน、อะไร 用于提问；หรือ 可用于是非问句。</p><p>ความ 常用于构成抽象概念，การ 常用于表示活动。</p></section>';
- } else body='<section>本课教材内容尚待补充。</section>';
+ const available=isOne?!!data[idx]:idx===0;
+ const modules=['课文与对话','生词','语法','听写','单词卡','课后练习'];
+ const symbols=['▤','✎','文','♫','▧','☷'];
+ const body='<div class="course-grid">'+modules.map((m,k)=>'<button class="course-tile" onclick="courseModule('+book+','+idx+','+k+')">'+symbols[k]+'<strong>'+m+'</strong></button>').join('')+'</div>'+
+ (isOne&&data[idx]?'<section><h3>本课内容</h3><p>'+esc(intro)+'</p>'+data[idx].cards.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[1])+' · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section>':(!isOne&&idx===0?'<section><h3>课文与对话</h3>'+dialog2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section><section><h3>生词</h3>'+book2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])+' <button onclick="if(!s.known.includes(\''+x[0]+'\'))s.known.push(\''+x[0]+'\');save();this.textContent=\'已收藏\'">收藏</button>').join('')+'</section>':'<section>本课教材内容尚待补充。</section>'));
  app.innerHTML='<button onclick="courses()">← 课程</button><div class="book-tabs"><button class="'+(isOne?'active':'')+'" onclick="coursePage(1,0)">基础泰语 1</button><button class="'+(!isOne?'active':'')+'" onclick="coursePage(2,0)">基础泰语 2</button></div>'+
  '<div class="course-layout"><section class="course-list"><h3>课程列表</h3>'+list.map((t,i)=>'<button class="course-item '+(i===idx?'selected':'')+'" onclick="coursePage('+book+','+i+')"><b>第 '+(i+1)+' 课</b><small>'+esc(t)+'</small><span>›</span></button>').join('')+'</section>'+
- '<section class="course-detail"><small>进入任意一课后的统一布局</small><h2>'+(idx+1===1?'第一课':('第'+(idx+1)+'课'))+' · '+esc(title)+'</h2>'+body+
+ '<section class="course-detail"><small>'+name+'</small><h2>'+(idx+1===1?'第一课':('第'+(idx+1)+'课'))+' · '+esc(title)+'</h2>'+body+
  '<button class="notebook-cta" onclick="chapter('+(book-1)+','+idx+')">▧ 本课练习簿</button></section></div>';
 }
 function courses(){coursePage(1,0)}
