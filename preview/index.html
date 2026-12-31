@@ -47,16 +47,50 @@ const grammarBook2Lesson2=[
  ["กำลัง...อยู่","表示动作正在进行。","ยังเรียนอยู่ชั้น ม.๔｜还在读中学四年级"]
 ];
 const book2titles=['打招呼','家庭','年月日','时间','饮食','购物','问路','乘车','打电话','疾病','邮局','季节','泰国','大学','学泰语','体育运动','写私人信件','兔子与乌龟','父亲与儿子的故事','中国的节日','宋干节','漂水灯'];
+
+const book2Lesson3=[["วัน","","天；星期"],["เดือน","","月"],["ปี","","年"],["วันนี้","","今天"],["วันที่","","日期；几号"],["วันที่เท่าไร","","几号"],["วันอะไร","","星期几"],["ไหม","","吗；是否"],["ใช่ไหม","","是吗；对吗"],["มา","","来"],["ทำ","","做；干"],["เข้ามา","","进入；来"],["ตรงกับ","","相当于；对应"],["ค.ศ.","","公元纪年"],["พ.ศ.","","佛历"],["อาทิตย์","","星期；周"],["สัปดาห์","","星期；周"],["ใน","","在；里面"],["เข้าเรียน","","上课；入学"],["ชั่วโมง","","小时；课时"],["หยุด","","休息；放假"],["เออ","","哦；嗯"],["ใกล้","","接近；快要"],["เวลาเรียน","","上课时间"],["ขอตัว","","告辞；先失陪"]];
+const dialogueBook2Lesson3=[
+["สุภาพร","สวัสดีค่ะ คุณปิติ","你好，ปิติ先生。"],
+["ปิติ","สวัสดีครับ คุณสุภาพร","你好，สุภาพร小姐。"],
+["สุภาพร","คุณปิติคะ วันนี้วันที่เท่าไรแล้วคะ?","ปิติ先生，今天几号了？"],
+["ปิติ","วันนี้วันที่ ๕ ธันวาครับ","今天是十二月五日。"],
+["สุภาพร","วันนี้วันอะไรคะ?","今天星期几？"],
+["ปิติ","วันนี้วันพฤหัสครับ","今天星期四。"],
+["สุภาพร","คุณปิติมาทำอะไรที่นี่คะ?","ปิติ先生来这里做什么？"],
+["ปิติ","ผมมาเรียนภาษาไทยครับ","我来学习泰语。"],
+["สุภาพร","คุณปิติเข้ามาเรียนในมหาวิทยาลัยเมื่อไรคะ?","ปิติ先生什么时候进大学学习的？"],
+["ปิติ","ผมเข้ามาเรียนเมื่อวันที่ ๓ กันยา ค.ศ. ๒๐๐๕ ครับ","我是公元 2005 年 9 月 3 日入学的。"],
+["สุภาพร","ตรงกับ พ.ศ. อะไรคะ?","对应佛历哪一年？"],
+["ปิติ","พ.ศ. ๒๕๔๘ ครับ","佛历 2548 年。"],
+["สุภาพร","วันนี้วันพฤหัสที่ ๕ ธันวา พ.ศ. ๒๕๕๐ ใช่ไหมคะ?","今天是佛历 2550 年 12 月 5 日星期四，对吗？"],
+["ปิติ","ใช่ครับ","是的。"],
+["สุภาพร","อาทิตย์หนึ่ง คุณปิติเข้าเรียนภาษาไทยกี่ชั่วโมงคะ?","ปิติ先生一周上几小时泰语课？"],
+["ปิติ","๑๐ ชั่วโมงครับ","十小时。"],
+["สุภาพร","แล้วเรียนวันไหนบ้างคะ?","那都在哪几天上课？"],
+["ปิติ","เรียนวันจันทร์ถึงวันศุกร์ครับ วันเสาร์และวันอาทิตย์หยุดครับ","星期一到星期五上课，星期六和星期日休息。"],
+["ปิติ","เออ ใกล้ถึงเวลาเรียนแล้ว ผมต้องขอตัวก่อนนะครับ","哦，快到上课时间了，我得先告辞了。"],
+["สุภาพร","เชิญค่ะ แล้วพบกันใหม่นะคะ","请便，再见。"],
+["ปิติ","ครับ สวัสดีครับ","好的，再见。"]
+];
+const grammarBook2Lesson3=[
+["ก่อน","放在动词前，表示先做某事。","ผมต้องขอตัวก่อนนะครับ｜我得先告辞了。"],
+["ใช่ไหม","放在句末构成确认问句，相当于“是吗／对吗”。","วันนี้วันพฤหัสใช่ไหมคะ?｜今天是星期四，对吗？"],
+["ต้อง","表示必须、需要。","ผมต้องขอตัวก่อนนะครับ｜我得先告辞了。"],
+["เท่าไร","用于询问数量或具体数值。","วันนี้วันที่เท่าไรแล้วคะ?｜今天几号了？"],
+["เมื่อ","放在时间表达前，表示“在……时候”。","ผมเข้ามาเรียนเมื่อวันที่ ๓ กันยา｜我在九月三日入学。"],
+["เมื่อไร","疑问词，询问时间，相当于“什么时候”。","คุณปิติเข้ามาเรียนเมื่อไรคะ?｜你什么时候入学的？"],
+["หยุด","作动词表示停止、休息或放假。","วันเสาร์และวันอาทิตย์หยุดครับ｜星期六和星期日休息。"]
+];
 const oldCourses=legacyCourses; s.books=s.books||[{name:'基础泰语 1',pages:[[]]},{name:'基础泰语 2',pages:[[]]},{name:'生词抄写簿',pages:[[]]},{name:'自由练习簿',pages:[[]]}];
 function home(){app.innerHTML=`<h2 id="cloud-safe">สวัสดีค่ะ</h2><section class="hero"><h2>基础泰语 2 · 打招呼</h2><button class="primary" onclick="secondLesson()">继续学习</button></section><div class="grid"><button onclick="courses()">教材</button><button onclick="practice()">练习</button><button onclick="notebooks()">练习簿</button></div>`}
 function courseModule(book,idx,module){
- const one=book===1, d=one?data[idx]:null, vocab=one?(d?.cards||[]):(idx===0?book2:idx===1?book2Lesson2:[]), dialogue=one?[]:(idx===0?dialog2:idx===1?dialogueBook2Lesson2:[]);
+ const one=book===1, d=one?data[idx]:null, vocab=one?(d?.cards||[]):(idx===0?book2:idx===1?book2Lesson2:idx===2?book2Lesson3:[]), dialogue=one?[]:(idx===0?dialog2:idx===1?dialogueBook2Lesson2:idx===2?dialogueBook2Lesson3:[]);
  const title=(one?titles:book2titles)[idx]||'课程';
  const names=['课文与对话','生词','语法','听写','单词卡','课后练习'];
  let content='';
  if(module===0) content=dialogue.length?dialogue.map(x=>'<article class="dialogue-line"><p><b>'+esc(x[0])+'</b></p><p class="thai-text" lang="th">'+esc(x[1])+'</p><p class="translation">'+esc(x[2])+'</p>'+(audioFiles[x[1]]?audio(x[1]):'')+'</article>').join(''):'本课课文与对话内容尚待补充。';
  if(module===1) content=vocab.length?vocab.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[1]||'')+' · '+esc(x[2])+'</p>'+(audioFiles[x[0]]?audio(x[0]):'')).join(''):'本课生词内容尚待补充。';
- if(module===2) content=!one&&idx===0?'<p>ก็ 表示“也”；คุณ 是礼貌称呼；จาก 表示来源；เป็น 表示身份；ไหน、อะไร 用于提问；หรือ 可用于是非问句。</p><p>ความ 常用于构成抽象概念，การ 常用于表示活动。</p>':(!one&&idx===1?grammarBook2Lesson2.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join(''):(one&&d?'<p>'+esc(d.tip)+'</p>':'本课语法内容尚待补充。'));
+ if(module===2) content=!one&&idx===0?'<p>ก็ 表示“也”；คุณ 是礼貌称呼；จาก 表示来源；เป็น 表示身份；ไหน、อะไร 用于提问；หรือ 可用于是非问句。</p><p>ความ 常用于构成抽象概念，การ 常用于表示活动。</p>':(!one&&idx===1?grammarBook2Lesson2.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join(''):(!one&&idx===2?grammarBook2Lesson3.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join(''):(one&&d?'<p>'+esc(d.tip)+'</p>':'本课语法内容尚待补充。')));
  if(module===3){if(vocab.length) {dictation(module===3&&dialogue.length?[...vocab,...dialogue]:vocab);return;} content='本课听写材料尚待补充。';}
  if(module===4){if(vocab.length){start('card',vocab);return;}content='本课单词卡内容尚待补充。';}
  if(module===5){if(vocab.length){start('quiz',vocab);return;}content='本课练习内容尚待补充。';}
@@ -65,12 +99,12 @@ function courseModule(book,idx,module){
 function coursePage(book,idx){
  const isOne=book===1, list=isOne?titles:book2titles, name=isOne?'基础泰语 1':'基础泰语 2';
  const title=list[idx]||'课程';
- const intro=isOne?(data[idx]?.tip||'本课内容正在整理中。'):(idx===0?'学习日常打招呼的表达，认识新朋友并介绍自己。':idx===1?'学习家庭成员、职业与亲属称谓，练习介绍家庭情况。':'本课内容正在整理中。');
- const available=isOne?!!data[idx]:idx===0||idx===1;
+ const intro=isOne?(data[idx]?.tip||'本课内容正在整理中。'):(idx===0?'学习日常打招呼的表达，认识新朋友并介绍自己。':idx===1?'学习家庭成员、职业与亲属称谓，练习介绍家庭情况。':idx===2?'学习日期、星期、月份、年份及询问时间的表达。':'本课内容正在整理中。');
+ const available=isOne?!!data[idx]:idx===0||idx===1||idx===2;
  const modules=['课文与对话','生词','语法','听写','单词卡','课后练习'];
  const symbols=['▤','✎','文','♫','▧','☷'];
  const body='<div class="course-grid">'+modules.map((m,k)=>'<button class="course-tile" onclick="courseModule('+book+','+idx+','+k+')">'+symbols[k]+'<strong>'+m+'</strong></button>').join('')+'</div>'+
- (isOne&&data[idx]?'<section><h3>本课内容</h3><p>'+esc(intro)+'</p>'+data[idx].cards.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[1])+' · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section>':(!isOne&&idx===0?'<section><h3>课文与对话</h3>'+dialog2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section><section><h3>生词</h3>'+book2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])+' <button onclick="if(!s.known.includes(\''+x[0]+'\'))s.known.push(\''+x[0]+'\');save();this.textContent=\'已收藏\'">收藏</button>').join('')+'</section>':(!isOne&&idx===1?'<section><h3>课文与对话</h3>'+dialogueBook2Lesson2.map(x=>'<p><b>'+esc(x[0])+'</b></p><p class="thai-text" lang="th">'+esc(x[1])+'</p><p class="translation">'+esc(x[2])+'</p>').join('')+'</section><section><h3>本课生词</h3>'+book2Lesson2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>').join('')+'</section>':'<section>本课教材内容尚待补充。</section>')));
+ (isOne&&data[idx]?'<section><h3>本课内容</h3><p>'+esc(intro)+'</p>'+data[idx].cards.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[1])+' · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section>':(!isOne&&idx===0?'<section><h3>课文与对话</h3>'+dialog2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])).join('')+'</section><section><h3>生词</h3>'+book2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>'+audio(x[0])+' <button onclick="if(!s.known.includes(\''+x[0]+'\'))s.known.push(\''+x[0]+'\');save();this.textContent=\'已收藏\'">收藏</button>').join('')+'</section>':(!isOne&&idx===1?'<section><h3>课文与对话</h3>'+dialogueBook2Lesson2.map(x=>'<p><b>'+esc(x[0])+'</b></p><p class="thai-text" lang="th">'+esc(x[1])+'</p><p class="translation">'+esc(x[2])+'</p>').join('')+'</section><section><h3>本课生词</h3>'+book2Lesson2.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>').join('')+'</section>':(idx===2?'<section><h3>课文与对话</h3>'+dialogueBook2Lesson3.map(x=>'<p><b>'+esc(x[0])+'</b></p><p class="thai-text" lang="th">'+esc(x[1])+'</p><p class="translation">'+esc(x[2])+'</p>').join('')+'</section><section><h3>本课生词</h3>'+book2Lesson3.map(x=>'<p><b>'+esc(x[0])+'</b> · '+esc(x[2])+'</p>').join('')+'</section>':'<section>本课教材内容尚待补充。</section>'))));
  app.innerHTML='<button onclick="courses()">← 课程</button><div class="book-tabs"><button class="'+(isOne?'active':'')+'" onclick="coursePage(1,0)">基础泰语 1</button><button class="'+(!isOne?'active':'')+'" onclick="coursePage(2,0)">基础泰语 2</button></div>'+
  '<div class="course-layout"><section class="course-list"><h3>课程列表</h3>'+list.map((t,i)=>'<button class="course-item '+(i===idx?'selected':'')+'" onclick="coursePage('+book+','+i+')"><b>第 '+(i+1)+' 课</b><small>'+esc(t)+'</small><span>›</span></button>').join('')+'</section>'+
  '<section class="course-detail"><small>'+name+'</small><h2>'+(idx+1===1?'第一课':('第'+(idx+1)+'课'))+' · '+esc(title)+'</h2>'+body+
@@ -104,8 +138,8 @@ function openBook(i){let b=s.books[i];if(i>2)return legacyBookPage(i,0);if(i===2
 function chapter(i,j){let title=(i===0?titles:book2titles)[j];app.innerHTML=`<button onclick="openBook(${i})">返回</button><h2>${j+1}. ${esc(title)}</h2><div class="grid">${['生词抄写','对话抄写','语法笔记','自由书写'].map((x,k)=>`<button onclick="chapterPage(${i},${j},${k},0)">${x}</button>`).join('')}</div>`;}
 function collection(i){app.innerHTML=`<button onclick="notebooks()">返回</button><h2>生词抄写簿</h2><button onclick="legacyBookPage(${i},0)">原有笔记</button><div class="row"><input id="newword" placeholder="泰文"><input id="newmeaning" placeholder="中文释义"><button onclick="addWord()">添加</button></div><button onclick="chapterPage(2,0,0,0)">开始抄写</button>`;}
 function addWord(){let w=document.querySelector('#newword').value.trim(),m=document.querySelector('#newmeaning').value.trim();if(!w)return;s.extraWords=s.extraWords||[];s.extraWords.push([w,'',m]);save();collection(2)}
-function chapterCards(i,j,k){if(i===2){let all=[...data.flatMap(d=>d.cards),...book2,...dialog2,...book2Lesson2,...dialogueBook2Lesson2].filter(c=>s.known.includes(c[0]));return [...new Map([...all,...(s.extraWords||[])].map(c=>[c[0],c])).values()]}if(k===0)return i===0?(data[j]?.cards||[]):j===0?book2:j===1?book2Lesson2:[];if(k===1&&i===1&&j===0)return dialog2.map(c=>[c[1],'',c[2]]);if(k===1&&i===1&&j===1)return dialogueBook2Lesson2.map(c=>[c[1],'',c[2]]);return []}
-function chapterPage(i,j,k,n){let b=s.books[i];b.chapters=b.chapters||{};let key=j+'-'+k;let pages=b.chapters[key]||(b.chapters[key]=[[]]);let cards=chapterCards(i,j,k), label=['生词抄写','对话抄写','语法笔记','自由书写'][k];let back=i===2?`collection(2)`:`chapter(${i},${j})`;app.innerHTML=`<button onclick="${back}">返回</button><h2>${label}</h2><section>${cards.length?`<select id="modelword">${cards.map((c,x)=>`<option value="${x}">${esc(c[0])} · ${esc(c[2])}</option>`).join('')}</select><label> 描红 <input id="opacity" type="range" min="0" max="50" value="18"></label><p id="modelmeaning"></p>`:k<2?'<p>暂无范字，可自由书写。</p>':''}${k===2&&i===1&&j===0?'<h3>第一课语法</h3><p>ก็：也；จาก：来源；เป็น：身份；ไหน、อะไร：疑问词。</p>':(k===2&&i===1&&j===1?'<h3>第二课语法</h3>'+grammarBook2Lesson2.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join(''):'')}<div id="paper"></div><p>第 ${n+1} / ${pages.length} 页</p><button ${n?'':'disabled'} id="prevpage">上一页</button> <button ${n+1<pages.length?'':'disabled'} id="nextpage">下一页</button> <button id="addpage">新增页</button></section>`;pad(document.querySelector('#paper'),pages[n],save);if(cards.length){let c=document.querySelector('#paper canvas'),wrap=document.createElement('div');wrap.style.cssText='position:relative';c.before(wrap);wrap.append(c);c.style.position='relative';c.style.backgroundColor='transparent';let guide=document.createElement('div');guide.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;background:white;border-radius:12px;padding:12px;font-size:clamp(22px,4vw,36px);line-height:1.8';wrap.prepend(guide);let sel=document.querySelector('#modelword'),op=document.querySelector('#opacity');let update=()=>{let v=cards[+sel.value];guide.innerHTML=Array.from({length:5},()=>`<div style="opacity:${+op.value/100};color:var(--ink)">${esc(v[0])}</div>`).join('');document.querySelector('#modelmeaning').textContent=v[2]};sel.onchange=op.oninput=update;update()}document.querySelector('#prevpage').onclick=()=>chapterPage(i,j,k,n-1);document.querySelector('#nextpage').onclick=()=>chapterPage(i,j,k,n+1);document.querySelector('#addpage').onclick=()=>{pages.push([]);save();chapterPage(i,j,k,pages.length-1)};save()}
+function chapterCards(i,j,k){if(i===2){let all=[...data.flatMap(d=>d.cards),...book2,...dialog2,...book2Lesson2,...dialogueBook2Lesson2].filter(c=>s.known.includes(c[0]));return [...new Map([...all,...(s.extraWords||[])].map(c=>[c[0],c])).values()]}if(k===0)return i===0?(data[j]?.cards||[]):j===0?book2:j===1?book2Lesson2:[];if(k===1&&i===1&&j===0)return dialog2.map(c=>[c[1],'',c[2]]);if(k===1&&i===1&&j===1)return dialogueBook2Lesson2.map(c=>[c[1],'',c[2]]);if(k===0&&i===1&&j===2)return book2Lesson3;if(k===1&&i===1&&j===2)return dialogueBook2Lesson3.map(c=>[c[1],'',c[2]]);return []}
+function chapterPage(i,j,k,n){let b=s.books[i];b.chapters=b.chapters||{};let key=j+'-'+k;let pages=b.chapters[key]||(b.chapters[key]=[[]]);let cards=chapterCards(i,j,k), label=['生词抄写','对话抄写','语法笔记','自由书写'][k];let back=i===2?`collection(2)`:`chapter(${i},${j})`;app.innerHTML=`<button onclick="${back}">返回</button><h2>${label}</h2><section>${cards.length?`<select id="modelword">${cards.map((c,x)=>`<option value="${x}">${esc(c[0])} · ${esc(c[2])}</option>`).join('')}</select><label> 描红 <input id="opacity" type="range" min="0" max="50" value="18"></label><p id="modelmeaning"></p>`:k<2?'<p>暂无范字，可自由书写。</p>':''}${k===2&&i===1&&j===0?'<h3>第一课语法</h3><p>ก็：也；จาก：来源；เป็น：身份；ไหน、อะไร：疑问词。</p>':(k===2&&i===1&&j===1?'<h3>第二课语法</h3>'+grammarBook2Lesson2.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join(''):(k===2&&i===1&&j===2?'<h3>第三课语法</h3>'+grammarBook2Lesson3.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join(''):''))}<div id="paper"></div><p>第 ${n+1} / ${pages.length} 页</p><button ${n?'':'disabled'} id="prevpage">上一页</button> <button ${n+1<pages.length?'':'disabled'} id="nextpage">下一页</button> <button id="addpage">新增页</button></section>`;pad(document.querySelector('#paper'),pages[n],save);if(cards.length){let c=document.querySelector('#paper canvas'),wrap=document.createElement('div');wrap.style.cssText='position:relative';c.before(wrap);wrap.append(c);c.style.position='relative';c.style.backgroundColor='transparent';let guide=document.createElement('div');guide.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden;background:white;border-radius:12px;padding:12px;font-size:clamp(22px,4vw,36px);line-height:1.8';wrap.prepend(guide);let sel=document.querySelector('#modelword'),op=document.querySelector('#opacity');let update=()=>{let v=cards[+sel.value];guide.innerHTML=Array.from({length:5},()=>`<div style="opacity:${+op.value/100};color:var(--ink)">${esc(v[0])}</div>`).join('');document.querySelector('#modelmeaning').textContent=v[2]};sel.onchange=op.oninput=update;update()}document.querySelector('#prevpage').onclick=()=>chapterPage(i,j,k,n-1);document.querySelector('#nextpage').onclick=()=>chapterPage(i,j,k,n+1);document.querySelector('#addpage').onclick=()=>{pages.push([]);save();chapterPage(i,j,k,pages.length-1)};save()}
 
 function notebooks(){app.innerHTML='<h2>我的练习簿</h2><button onclick="newBook()">＋ 新建</button><div class="grid">'+s.books.map((b,i)=>`<button style="min-height:130px;background:var(--accent)" onclick="openBook(${i})">${esc(b.name)}</button>`).join('')+'</div>'}
 function newBook(){let n=prompt('练习簿名');if(n){s.books.push({name:n,pages:[[]]});save();notebooks()}}
