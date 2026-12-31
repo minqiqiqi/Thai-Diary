@@ -694,7 +694,7 @@ function chapterCards(i,j,k){if(i===2){let all=[...data.flatMap(d=>d.cards),...b
 function grammarNotesMarkup(i,j){
  if(i!==1)return '';
  if(j===0)return '<h3>第一课语法</h3><p>ก็：也；จาก：来源；เป็น：身份；ไหน、อะไร：疑问词。</p>';
- const grammar=[null,grammarBook2Lesson2,grammarBook2Lesson3,grammarBook2Lesson4,grammarBook2Lesson5,grammarBook2Lesson6,grammarBook2Lesson7,grammarBook2Lesson8,grammarBook2Lesson9,grammarBook2Lesson10,grammarBook2Lesson11,grammarBook2Lesson12,grammarBook2Lesson13,grammarBook2Lesson14,grammarBook2Lesson15,grammarBook2Lesson16,grammarBook2Lesson17][j];
+ const grammar=[null,grammarBook2Lesson2,grammarBook2Lesson3,grammarBook2Lesson4,grammarBook2Lesson5,grammarBook2Lesson6,grammarBook2Lesson7,grammarBook2Lesson8,grammarBook2Lesson9,grammarBook2Lesson10,grammarBook2Lesson11,grammarBook2Lesson12,grammarBook2Lesson13,grammarBook2Lesson14,grammarBook2Lesson15,grammarBook2Lesson16,grammarBook2Lesson17,grammarBook2Lesson18,grammarBook2Lesson19][j];
  if(!grammar)return '';
  return '<h3>第'+(j+1)+'课语法</h3>'+grammar.map(g=>'<p><b>'+esc(g[0])+'</b>：'+esc(g[1])+'</p><small>'+esc(g[2])+'</small>').join('');
 }
