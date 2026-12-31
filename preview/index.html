@@ -427,7 +427,6 @@ const grammarBook2Lesson13=[
 ["จน","表示达到某种程度或结果。","อุดมสมบูรณ์มากจนกล่าวกันว่า...｜富饶到人们都说……"]
 ];
 const oldCourses=legacyCourses; s.books=s.books||[{name:'基础泰语 1',pages:[[]]},{name:'基础泰语 2',pages:[[]]},{name:'生词抄写簿',pages:[[]]},{name:'自由练习簿',pages:[[]]}];
-function home(){app.innerHTML=`<h2 id="cloud-safe">สวัสดีค่ะ</h2><section class="hero"><h2>基础泰语 2 · 打招呼</h2><button class="primary" onclick="secondLesson()">继续学习</button></section><div class="grid"><button onclick="courses()">教材</button><button onclick="practice()">练习</button><button onclick="notebooks()">练习簿</button></div>`}
 function courseModule(book,idx,module){
  const one=book===1, d=one?data[idx]:null, vocab=one?(d?.cards||[]):(idx===0?book2:idx===1?book2Lesson2:idx===2?book2Lesson3:idx===3?book2Lesson4:idx===4?book2Lesson5:idx===5?book2Lesson6:idx===6?book2Lesson7:idx===7?book2Lesson8:idx===8?book2Lesson9:idx===9?book2Lesson10:idx===10?book2Lesson11:idx===11?book2Lesson12:idx===12?book2Lesson13:[]), dialogue=one?[]:(idx===0?dialog2:idx===1?dialogueBook2Lesson2:idx===2?dialogueBook2Lesson3:idx===3?dialogueBook2Lesson4:idx===4?dialogueBook2Lesson5:idx===5?dialogueBook2Lesson6:idx===6?dialogueBook2Lesson7:idx===7?dialogueBook2Lesson8:idx===8?dialogueBook2Lesson9:idx===9?dialogueBook2Lesson10:idx===10?dialogueBook2Lesson11:idx===11?dialogueBook2Lesson12:idx===12?dialogueBook2Lesson13:[]);
  const title=(one?titles:book2titles)[idx]||'课程';
