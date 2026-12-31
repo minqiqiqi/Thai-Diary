@@ -52,7 +52,7 @@ function coursePage(book,idx){
  app.innerHTML='<button onclick="courses()">← 课程</button><div class="book-tabs"><button class="'+(isOne?'active':'')+'" onclick="coursePage(1,0)">基础泰语 1</button><button class="'+(!isOne?'active':'')+'" onclick="coursePage(2,0)">基础泰语 2</button></div>'+
  '<div class="course-layout"><section class="course-list"><h3>课程列表</h3>'+list.map((t,i)=>'<button class="course-item '+(i===idx?'selected':'')+'" onclick="coursePage('+book+','+i+')"><b>第 '+(i+1)+' 课</b><small>'+esc(t)+'</small><span>›</span></button>').join('')+'</section>'+
  '<section class="course-detail"><small>进入任意一课后的统一布局</small><h2>'+(idx+1===1?'第一课':('第'+(idx+1)+'课'))+' · '+esc(title)+'</h2>'+body+
- '<button class="notebook-cta" onclick="chapter('+book+','+idx+')">▧ 本课练习簿</button></section></div>';
+ '<button class="notebook-cta" onclick="chapter('+(book-1)+','+idx+')">▧ 本课练习簿</button></section></div>';
 }
 function courses(){coursePage(1,0)}
 function firstBook(){coursePage(1,0)}
